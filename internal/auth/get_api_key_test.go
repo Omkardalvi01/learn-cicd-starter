@@ -9,7 +9,7 @@ import (
 func TestGetAPIkey(t *testing.T) {
 	wantedResp := []string{"Thisiskey", "", ""}
 	wantedErr := []error{error(nil), ErrNoAuthHeaderIncluded, ErrMalformedheader}
-	query := make([]http.Header, 3, 3)
+	query := make([]http.Header, 3)
 	query[0] = http.Header{"Authorization": []string{"ApiKey Thisiskey"}}
 	query[1] = http.Header{"Authoriztion": []string{"ApiKey Thisiskey"}}
 	query[2] = http.Header{"Authorization": []string{"ApiKy Thisiskey"}}
