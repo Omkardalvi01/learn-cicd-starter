@@ -23,3 +23,22 @@ jobs:
       
       - name: Testing auth GetAPIKey function 
         run: go test ./internal/auth 
+  
+  style:
+    name: Styles
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v6
+      
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.27.1"
+      
+      - name: Check formatting of code
+        run: test -z $(go fmt ./...)
+
+      
+  
