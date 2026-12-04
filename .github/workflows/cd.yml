@@ -12,13 +12,7 @@ jobs:
         steps:
             - name: Check out code
               uses: actions/checkout@v6
-            
-            - name: Getting the docker repo 
-              run: docker pull omkar9010/notely:latest 
-            
-            - name: Deleting and removing old image
-              run : docker stop notely \ docker rm notely 
-            
+                
             - name: Deploy to EC2
               uses: appleboy/ssh-action@v1
               with:
