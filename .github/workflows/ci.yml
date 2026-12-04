@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v6
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.27.1"
+
+      - name: Printing Go version
+        run: go version
+      
+      - name: Testing auth GetAPIKey function 
+        run: go test ./internal/auth 
+      
+      - name: Install gosec
+        run: go install github.com/securego/gosec/v2/cmd/gosec@latest
+      
+      - name: Security check with gosec
+        run: gosec ./...
+  
+  style:
+    name: Styles
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v6
+      
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.27.1"
+      
+      - name: Check formatting of code
+        run: test -z $(go fmt ./...)
+      
+      - name: Install Linter 
+        run : go install honnef.co/go/tools/cmd/staticcheck@latest 
+
+      - name: Check for linting issues
+        run : test -z $(staticcheck ./...)
+
+      
+  
