@@ -8,11 +8,21 @@ jobs:
     deploy:
         name: Deploy
         runs-on: ubuntu-latest 
-
+        env: 
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         steps:
             - name: Check out code
               uses: actions/checkout@v6
-                
+
+            - name: Setup Go
+              uses: actions/setup-go@v6
+            
+            - name: Install dependencies
+              run: go install github.com/pressly/goose/v3/cmd/goose@latest
+
+            - name: Run migration script
+              run : ./scripts/migrateup.sh
+
             - name: Deploy to EC2
               uses: appleboy/ssh-action@v1
               with:
